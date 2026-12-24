@@ -1,0 +1,18 @@
+# One container. Listens on this machine only; put a TLS reverse proxy in front for a public address
+# (passkeys need https or localhost) and name that address in FALCONER_ORIGINS.
+services:
+  falconer:
+    build: .
+    image: falconer:local
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${FALCONER_PORT:-8787}:8787"   # FALCONER_PORT when 8787 is taken
+    environment:
+      GROQ_API_KEY: ${GROQ_API_KEY:-}          # empty: the AI falcons replay recorded answers
+      FALCONER_ORIGINS: ${FALCONER_ORIGINS:-}  # for example https://falconer.example.org
+    volumes:
+      - state:/app/.falconer                   # testnet keys, world and history
+    mem_limit: 768m
+    cpus: 1
+volumes:
+  state:

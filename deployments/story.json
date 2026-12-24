@@ -1,0 +1,100 @@
+{
+  "network": "testnet",
+  "flock": "CAEBPYSU5KDYOSTODPVMHV6M6K7E7HTMZQ64LYF5FZOUKNZWJ32FFFWH",
+  "falcon": 5,
+  "accounts": [
+    "CDTZFFVKVIY2BV3TCAMJ5QXG4NNYD6WU57BKM3LSLX7LE675TLDDLFUQ",
+    "CBGRBDFEYHZ7Y3J3OIX6OVTG3X7KJQCSH6DI3PIWNVQUL3LJLUJ33PUC"
+  ],
+  "steps": [
+    {
+      "step": "falcon registered",
+      "falcon": 5,
+      "tx": "4cdfe7b02c2296af3f8edb86d9e3bcbbeedb7582ce6643e2659e032ceea8e08e"
+    },
+    {
+      "step": "account hired the falcon",
+      "account": "CDTZFFVKVIY2BV3TCAMJ5QXG4NNYD6WU57BKM3LSLX7LE675TLDDLFUQ",
+      "deploy": "629369e19160860c545a60b18782abf7be9beccee2134a179804428b4bf9d26e",
+      "tx": "0e5bcd486042224747198b36f221cfc28d7b99af168c3645e912223f05bb5266"
+    },
+    {
+      "step": "account hired the falcon",
+      "account": "CBGRBDFEYHZ7Y3J3OIX6OVTG3X7KJQCSH6DI3PIWNVQUL3LJLUJ33PUC",
+      "deploy": "9efa5d8c6b72f31c23aba8fbbdd125d037eb4aba0cb964cea3b35065da249a5c",
+      "tx": "dfd30d96b22ac59ed4e6e9cf0b4ccf9ca0c87218a051c16b8fc2fbde3b9eb18a"
+    },
+    {
+      "step": "ten times the limit, account set to refuse",
+      "code": 112,
+      "asked": 500,
+      "allowed": 0,
+      "tx": "201ad4246f0322ed0a51f8f431eb7c20b77c39d161c790852c8dc5125aeda7b4"
+    },
+    {
+      "step": "ten times the limit, account set to shrink",
+      "code": 0,
+      "asked": 500,
+      "allowed": 50,
+      "tx": "878cfb7a76165721d8ac54f726f4f52978b64e18812d0a2fb4dafb5bf0c92e3c"
+    },
+    {
+      "step": "a market that was not allowed",
+      "code": 106,
+      "asked": 10,
+      "allowed": 0,
+      "tx": "df40d8103f743a6e9697c97bfe96a19be8f961c7e6b1431eea30f7fa41fb2556"
+    },
+    {
+      "step": "buy after the pool price is shoved away",
+      "code": 109,
+      "asked": 10,
+      "allowed": 0,
+      "tx": "caf1f7c9b4b4de9f240c875177a2321498109158d7a5d1165e8de0996373bb1d"
+    },
+    {
+      "step": "pool shoved and restored",
+      "shoved": "2622fc3eeacfb9d96eb92b69a4a56f8e5a1d2426eefe6a0d73c0418bb7c1a984",
+      "restored": "ce7d7c5a20d005b6abf5a13c3395735960e47e8837b58ad7b2c1dd5c44bd3d51"
+    },
+    {
+      "step": "flight: two accounts",
+      "took": 2,
+      "refused": 0,
+      "paid": 80,
+      "got": 696.6814197,
+      "tx": "b9f1743a5d9ad134917f478485903e8ccd2b23eb41f59f5f47d8207ac669ea6a"
+    },
+    {
+      "step": "the falcon signs a transfer to itself",
+      "accountCodes": [
+        3002
+      ],
+      "refusedBy": "Error(Auth, InvalidAction)",
+      "ledger": "FAILED",
+      "tx": "408eeb3e37a3963ba2607cc83c03581ea364125ae5fc4106a1058e430772fae4"
+    },
+    {
+      "step": "the first account calls the falcon back",
+      "tx": "8ba9969e6fd363278e69a6016bf5cd8d9eab17b52c5a9fd886d49d46098b4337"
+    },
+    {
+      "step": "flight after the call back",
+      "took": 1,
+      "refused": 1,
+      "paid": 38.4,
+      "got": 334.4031382,
+      "tx": "f0500d5fa2354eedcf07121bea99854486692d552c79939c00732fac88f02d32"
+    },
+    {
+      "step": "second account at the end",
+      "value": 999.6791766,
+      "balances": [
+        921.6,
+        682.7438481,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+.git
+.falconer
+**/node_modules
+**/target
+**/dist
+.env
+**/.env
+*.log

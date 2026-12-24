@@ -1,0 +1,31 @@
+{
+  "name": "@falconer/app",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@astryxdesign/core": "0.7.33",
+    "@astryxdesign/theme-neutral": "0.7.33",
+    "@stellar/stellar-sdk": "^17.4.0",
+    "@stylexjs/stylex": "^0.19.0",
+    "lightweight-charts": "5.4.0",
+    "lucide-react": "^1.91.0",
+    "react": "~19.3.0",
+    "react-dom": "~19.3.0",
+    "smart-account-kit": "0.11.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^6",
+    "typescript": "^5.9",
+    "vite": "~8.4.0"
+  }
+}

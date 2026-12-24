@@ -1,0 +1,18 @@
+/* Falconer: colour and type. Import once; see FOR-THE-APP.md */
+@font-face{font-family:'Archivo';src:url('./fonts/archivo.woff2') format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:'Geist Mono';src:url('./fonts/geist-mono.woff2') format('woff2');font-weight:100 900;font-display:swap}
+:root{
+  --fc-ink:#0D1117;      /* page */
+  --fc-slate-1:#161C25;  /* raised surface */
+  --fc-slate-2:#252D39;  /* hairline, fence off */
+  --fc-grey:#9AA4B2;     /* secondary text, 7.4:1 on ink */
+  --fc-bone:#EEF1F5;     /* text, ring of the sign */
+  --fc-amber:#F5A524;    /* the one accent: falcon, primary action, refusals */
+  --fc-font:'Archivo',system-ui,sans-serif;
+  --fc-mono:'Geist Mono',ui-monospace,monospace;
+  --fc-radius:14px;
+  --fc-ease:cubic-bezier(.2,.8,.2,1);
+}
+.fc-display{font-family:var(--fc-font);font-stretch:125%;font-weight:800;letter-spacing:-.02em;line-height:1.02}
+.fc-num{font-family:var(--fc-font);font-variant-numeric:tabular-nums;font-weight:700}
+.fc-hash{font-family:var(--fc-mono);font-size:.875em;color:var(--fc-grey)}

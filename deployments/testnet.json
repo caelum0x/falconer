@@ -1,0 +1,70 @@
+{
+  "network": "testnet",
+  "gauge": "CBP3Y6Z2OO4YVUONVQJJUCN3I5ASWIORGC4GIZFP4TX6MYTS2V6SVQJB",
+  "flock": "CAEBPYSU5KDYOSTODPVMHV6M6K7E7HTMZQ64LYF5FZOUKNZWJ32FFFWH",
+  "accountWasm": "7f91beca19f43dd782d29f17b23eaa8481c4a4ca215c4d0c5efd02c7ec8317c3",
+  "quote": "CDO4GQENEBSDN5HYFBKJUD3ZFQBGSEWUNK7UWPY4GQJ4UOM6WRFM4GHG",
+  "markets": [
+    {
+      "id": 0,
+      "symbol": "XLM",
+      "base": "CCJY2ZT5ZLSM2Z3L5PP7Y47ZDQP3FX6GRDAQZLZRFYMRGQXX2Y74VU35",
+      "pair": "CDIAMLVSKOFT4ZJ2ZBQ5BFPO7T6MMN52HQMLX6RJL7HYKI5QSPOBQWKG"
+    },
+    {
+      "id": 1,
+      "symbol": "BTC",
+      "base": "CDFJTPCZHWDDDW4CMHMBE2XVQYMDNGWNU7KBAS7USRKJX7N6M5C2REYK",
+      "pair": "CAZBUPNXETXOLV3HMK5BXDNLINP6XMSLM3H7VXTUDZSW3PAVL2F7F4MO"
+    },
+    {
+      "id": 2,
+      "symbol": "ETH",
+      "base": "CCDH5TV34NXI67VXGOY44VB62TLLYS35OZAXHQUDQ5USZY55EV6AMZ24",
+      "pair": "CBKY74GXYAYPRZRTY65NN7JAI6QE4JM3VW6E36T65KTMSONDMQR7SOKB"
+    }
+  ],
+  "falcons": [
+    {
+      "id": 0,
+      "slug": "peregrine",
+      "trader": "GBA5IKAFCNFLHOLMULJ77ICR4DHHVVRFR36PXK6DFSF7QREIGRQWVIHN"
+    },
+    {
+      "id": 1,
+      "slug": "kestrel",
+      "trader": "GCF7J2B46LXWHTIYHOUUEDVCCARUTOIACRLJ2F2T26ZAWGJV242NRCO6"
+    },
+    {
+      "id": 2,
+      "slug": "merlin",
+      "trader": "GDN4QWNLIC3KUXZWXN54OLWUIAGIIBOGJ4AKMCROZWTGQV724K4VMN4O"
+    },
+    {
+      "id": 3,
+      "slug": "owl",
+      "trader": "GADJT7CIEK4ARGLQAHXHWT66ECRL62XDATJLT6EAEILDDXAMRBOO5KPM"
+    },
+    {
+      "id": 4,
+      "slug": "harrier",
+      "trader": "GD7H7EWJH6X2LPFIXET5RGQMJKY3HCCPSD5KYV4JUIPETBSY4OYAZAKF"
+    }
+  ],
+  "season": {
+    "start": 1798082510,
+    "end": 1805858510
+  },
+  "txs": {
+    "upload gauge": "7bda7a285e45d1ac46c5bcc46f6239af7f0f4e0fc1f3485a8b02bf7077202d97",
+    "upload flock": "185cfbd5dafc948e65d83b8af05813e9499ef8a6dcbbbfba025e01b234ccb97d",
+    "upload glove_account": "3b2f9a473083157249f511339ad57d8a95e97a85b140b5de4150d64186ef371a",
+    "deploy gauge": "f7a6d0d9646670fecd9de0472184ff5fe182a449f69a3cdfa99d4da5a38d45a6",
+    "deploy flock": "b67d064bdaedd75d143d5c32e93188b20da7d70e5176a403ecbcaecc251598ff",
+    "register peregrine": "0044b475ae6abc09c83ede86d923e24219ffc38bb0ddea5ebe7b17aef51491fc",
+    "register kestrel": "127cacf85f04be3d89500a4f868035c59b74986462f0ad655a228f32d6822003",
+    "register merlin": "bac319d277984ae98a51f09eeefb2c37c2498322d0279f268492daf2a9715fed",
+    "register owl": "016f0f92b55bed1c2673eed2ba4fda7e33fac7663f97a0d73cb976f92f454944",
+    "register harrier": "1023e8e03494925b2b34af8ac9cf7c448e57f92c6b1773aee71832a05fdcacb3"
+  }
+}

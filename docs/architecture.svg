@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" font-family="Archivo, Helvetica, Arial, sans-serif">
+<rect width="1200" height="640" rx="20" fill="#0D1117"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#EEF1F5"/></marker></defs>
+<text x="40" y="46" font-size="13" fill="#9AA4B2" font-weight="800" text-anchor="start">ON THIS MACHINE</text>
+<text x="440" y="46" font-size="13" fill="#9AA4B2" font-weight="800" text-anchor="start">ON STELLAR TESTNET</text>
+<rect x="40" y="70" width="300" height="130" rx="14" fill="#161B23" stroke="#2A313C" stroke-width="2"/>
+<text x="58" y="102" font-size="19" fill="#EEF1F5" font-weight="800" text-anchor="start">App (browser)</text>
+<text x="58" y="128" font-size="14" fill="#9AA4B2" font-weight="400" text-anchor="start">hire, watch, call back</text>
+<text x="58" y="150" font-size="14" fill="#9AA4B2" font-weight="400" text-anchor="start">passkey or one-press demo key</text>
+<text x="58" y="172" font-size="14" fill="#9AA4B2" font-weight="400" text-anchor="start">every order opens its proof</text>
+<rect x="40" y="270" width="300" height="190" rx="14" fill="#161B23" stroke="#2A313C" stroke-width="2"/>
+<text x="58" y="302" font-size="19" fill="#EEF1F5" font-weight="800" text-anchor="start">Engine (Node)</text>
+<text x="58" y="328" font-size="14" fill="#9AA4B2" font-weight="400" text-anchor="start">five falcons: 3 rules, 2 AI</text>
+<text x="58" y="350" font-size="14" fill="#9AA4B2" font-weight="400" text-anchor="start">keeper calls the loss stop</text>
+<text x="58" y="372" font-size="14" fill="#9AA4B2" font-weight="400" text-anchor="start">market maker for our pools</text>
+<text x="58" y="394" font-size="14" fill="#9AA4B2" font-weight="400" text-anchor="start">fee sponsor for owners</text>
+<text x="58" y="416" font-size="14" fill="#9AA4B2" font-weight="400" text-anchor="start">event index, HTTP API</text>
+<rect x="440" y="70" width="330" height="190" rx="14" fill="#161B23" stroke="#F5A524" stroke-width="2"/>
+<text x="458" y="102" font-size="19" fill="#EEF1F5" font-weight="800" text-anchor="start">Your glove account</text>
+<text x="458" y="128" font-size="14" fill="#9AA4B2" font-weight="400" text-anchor="start">your own smart account</text>
+<text x="458" y="150" font-size="14" fill="#9AA4B2" font-weight="400" text-anchor="start">owner: your passkey</text>
+<text x="458" y="172" font-size="14" fill="#9AA4B2" font-weight="400" text-anchor="start">sizes, prices and limits computed here</text>
+<text x="458" y="194" font-size="14" fill="#9AA4B2" font-weight="400" text-anchor="start">pays the flock, demands the floor back</text>
+<text x="458" y="216" font-size="14" fill="#9AA4B2" font-weight="400" text-anchor="start">no falcon key is a signer</text>
+<rect x="440" y="330" width="330" height="150" rx="14" fill="#161B23" stroke="#2A313C" stroke-width="2"/>
+<text x="458" y="362" font-size="19" fill="#EEF1F5" font-weight="800" text-anchor="start">Flock contract</text>
+<text x="458" y="388" font-size="14" fill="#9AA4B2" font-weight="400" text-anchor="start">one falcon signature</text>
+<text x="458" y="410" font-size="14" fill="#9AA4B2" font-weight="400" text-anchor="start">one swap for many accounts</text>
+<text x="458" y="432" font-size="14" fill="#9AA4B2" font-weight="400" text-anchor="start">shares pro rata, settles each</text>
+<text x="458" y="454" font-size="14" fill="#9AA4B2" font-weight="400" text-anchor="start">public record of every falcon</text>
+<rect x="860" y="70" width="300" height="140" rx="14" fill="#161B23" stroke="#2A313C" stroke-width="2"/>
+<text x="878" y="102" font-size="19" fill="#EEF1F5" font-weight="800" text-anchor="start">Gauge contract</text>
+<text x="878" y="128" font-size="14" fill="#9AA4B2" font-weight="400" text-anchor="start">median of fresh oracles</text>
+<text x="878" y="150" font-size="14" fill="#9AA4B2" font-weight="400" text-anchor="start">Reflector, RedStone, Chainlink</text>
+<text x="878" y="172" font-size="14" fill="#9AA4B2" font-weight="400" text-anchor="start">disagreement: nothing trades</text>
+<rect x="860" y="330" width="300" height="150" rx="14" fill="#161B23" stroke="#2A313C" stroke-width="2"/>
+<text x="878" y="362" font-size="19" fill="#EEF1F5" font-weight="800" text-anchor="start">Soroswap pairs</text>
+<text x="878" y="388" font-size="14" fill="#9AA4B2" font-weight="400" text-anchor="start">real pair contracts</text>
+<text x="878" y="410" font-size="14" fill="#9AA4B2" font-weight="400" text-anchor="start">our test tokens and liquidity</text>
+<text x="878" y="432" font-size="14" fill="#9AA4B2" font-weight="400" text-anchor="start">fUSD / tXLM, tBTC, tETH</text>
+<path d="M340 135 L438 135" fill="none" stroke="#EEF1F5" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="389" y="125" font-size="13" fill="#F5A524" font-weight="600" text-anchor="middle">owner signs</text>
+<path d="M190 200 L190 268" fill="none" stroke="#EEF1F5" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="200" y="240" font-size="13" fill="#F5A524" font-weight="600" text-anchor="start">API, live events</text>
+<path d="M340 405 L438 405" fill="none" stroke="#EEF1F5" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="389" y="395" font-size="13" fill="#F5A524" font-weight="600" text-anchor="middle">fly</text>
+<path d="M560 330 L560 262" fill="none" stroke="#EEF1F5" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="550" y="300" font-size="13" fill="#F5A524" font-weight="600" text-anchor="end">1 take</text>
+<path d="M650 330 L650 262" fill="none" stroke="#EEF1F5" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="660" y="300" font-size="13" fill="#F5A524" font-weight="600" text-anchor="start">3 settle</text>
+<path d="M770 405 L858 405" fill="none" stroke="#EEF1F5" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="815" y="395" font-size="13" fill="#F5A524" font-weight="600" text-anchor="middle">2 swap</text>
+<path d="M770 130 L858 130" fill="none" stroke="#EEF1F5" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="815" y="120" font-size="13" fill="#F5A524" font-weight="600" text-anchor="middle">price?</text>
+<rect x="40" y="520" width="1120" height="84" rx="14" fill="none" stroke="#F5A524" stroke-width="2"/>
+<text x="60" y="554" font-size="16" fill="#EEF1F5" font-weight="800" text-anchor="start">All in one transaction. If an account would get back less than oracle price minus its tolerance, the whole trade is undone.</text>
+<text x="60" y="582" font-size="15" fill="#9AA4B2" font-weight="400" text-anchor="start">It cannot take your money. It can lose some by trading badly. A stop acts only when somebody trades or calls it.</text>
+</svg>

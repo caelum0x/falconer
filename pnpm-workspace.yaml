@@ -1,0 +1,7 @@
+packages:
+  - engine
+  - app
+  - packages/*
+allowBuilds:
+  # Astryx's postinstall only prints a setup hint.
+  '@astryxdesign/core': false

@@ -1,0 +1,108 @@
+{
+  "accounts": 10,
+  "took": 10,
+  "refused": 0,
+  "tx": "61a9263af3a142b21fc2ed44b3c16b2fd13f7c441d76e60f1a437283b44f8127",
+  "rows": [
+    {
+      "accounts": 1,
+      "fits": true,
+      "instructions": 18473107,
+      "readEntries": 29,
+      "writeEntries": 11,
+      "writeBytes": 3356,
+      "eventBytes": 2392,
+      "resourceFeeXlm": 0.0257103
+    },
+    {
+      "accounts": 2,
+      "fits": true,
+      "instructions": 26057396,
+      "readEntries": 35,
+      "writeEntries": 15,
+      "writeBytes": 4600,
+      "eventBytes": 3424,
+      "resourceFeeXlm": 0.0433597
+    },
+    {
+      "accounts": 3,
+      "fits": true,
+      "instructions": 33670300,
+      "readEntries": 41,
+      "writeEntries": 19,
+      "writeBytes": 5844,
+      "eventBytes": 4456,
+      "resourceFeeXlm": 0.0610202
+    },
+    {
+      "accounts": 4,
+      "fits": true,
+      "instructions": 41376189,
+      "readEntries": 47,
+      "writeEntries": 23,
+      "writeBytes": 7088,
+      "eventBytes": 5488,
+      "resourceFeeXlm": 0.0786873
+    },
+    {
+      "accounts": 5,
+      "fits": true,
+      "instructions": 48983094,
+      "readEntries": 53,
+      "writeEntries": 27,
+      "writeBytes": 8332,
+      "eventBytes": 6520,
+      "resourceFeeXlm": 0.0963514
+    },
+    {
+      "accounts": 6,
+      "fits": true,
+      "instructions": 56853925,
+      "readEntries": 59,
+      "writeEntries": 31,
+      "writeBytes": 9576,
+      "eventBytes": 7552,
+      "resourceFeeXlm": 0.1140238
+    },
+    {
+      "accounts": 7,
+      "fits": true,
+      "instructions": 64740189,
+      "readEntries": 65,
+      "writeEntries": 35,
+      "writeBytes": 10820,
+      "eventBytes": 8584,
+      "resourceFeeXlm": 0.1316964
+    },
+    {
+      "accounts": 8,
+      "fits": true,
+      "instructions": 72729057,
+      "readEntries": 71,
+      "writeEntries": 39,
+      "writeBytes": 12064,
+      "eventBytes": 9616,
+      "resourceFeeXlm": 0.149372
+    },
+    {
+      "accounts": 9,
+      "fits": true,
+      "instructions": 80702661,
+      "readEntries": 77,
+      "writeEntries": 43,
+      "writeBytes": 13308,
+      "eventBytes": 10648,
+      "resourceFeeXlm": 0.1670472
+    },
+    {
+      "accounts": 10,
+      "fits": true,
+      "instructions": 88842548,
+      "readEntries": 83,
+      "writeEntries": 47,
+      "writeBytes": 14552,
+      "eventBytes": 11680,
+      "resourceFeeXlm": 0.1847275
+    }
+  ]
+}

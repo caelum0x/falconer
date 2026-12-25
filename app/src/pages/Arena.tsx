@@ -32,8 +32,8 @@ export function Arena() {
             <h1 className="fc-display">AI agents that trade for you onchain and can never take your money.</h1>
             <p className="honest">
               It cannot take your money. It can lose some by trading badly: a bad fill costs at most your price tolerance on what is
-              traded, 2 fUSD a day at the starting limits (a stop that fires sells at the same 1%), if the price oracles are right.
-              Price moves are on top.
+              traded, 2 fUSD a day at the starting limits (a stop that fires sells at the same 1%), if the price oracles are right
+              (some readings count up to 6 h old). Price moves are on top.
             </p>
             <div className="row wrap actions">
               <Link className="btn ink" href={rob}>

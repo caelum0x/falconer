@@ -1,10 +1,10 @@
 /** Every falcon in one row each: the record first, losses in the same size as gains. */
 import {useNow} from '../api/hooks';
 import type {FalconSummary, World} from '../api/types';
-import {money, pct, toMs, toUnits} from '../lib/format';
+import {ago, money, pct, toMs, toUnits} from '../lib/format';
 import {Link} from '../lib/router';
 import {Equity} from './Equity';
-import {bookStart, mindLabel, replaying, onRecord, sparkValues} from '../lib/falcon';
+import {bookStart, mindLabel, notPlaced, replaying, onRecord, sparkValues} from '../lib/falcon';
 
 export function Leaderboard({falcons, world}: {falcons: FalconSummary[]; world?: World | null}) {
   const now = useNow(60_000);
@@ -36,7 +36,11 @@ export function Leaderboard({falcons, world}: {falcons: FalconSummary[]; world?:
             </span>
             <span className="lb-days num">{onRecord(f.born ? now - toMs(f.born) : null)}<span className="lb-unit"> on record</span></span>
             <span className="lb-orders num">{orders}<span className="lb-unit">{orders === 1 ? ' order' : ' orders'}</span></span>
-            <span className="lb-say">{f.lastSentence ?? 'Nothing said yet.'}</span>
+            <span className="lb-say">
+              {f.lastNotPlaced != null ? <b>{notPlaced(f.lastNotPlaced)}. </b> : null}
+              {f.lastSentence ?? 'Nothing said yet.'}
+              {f.lastAt ? <span className="faint"> {ago(f.lastAt)}</span> : null}
+            </span>
             <Link href={`/hire/${f.slug}`} className="btn small lb-hire">Hire</Link>
           </article>
         );

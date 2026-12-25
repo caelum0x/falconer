@@ -32,7 +32,8 @@ export function About() {
             <div>
               <TrendingDown size={22} aria-hidden />
               <strong>What it can still cost you</strong>
-              <p>Bad trades inside your limits, and price moves. Bad fills are bounded by your price tolerance times your daily limit, and a loss stop that fires sells your coins at the same tolerance, if the oracles are right.</p>
+              <p>Bad trades inside your limits, and price moves. Bad fills are bounded by your price tolerance times your daily limit, and a loss stop that fires sells your coins at the same tolerance, if the oracles are right (some readings count up to 6 hours old).</p>
+              <p>Whoever owns most of a pool’s liquidity, and that can be the falcon itself, could earn up to your tolerance on each trade.</p>
             </div>
           </div>
         </div>

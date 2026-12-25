@@ -13,7 +13,7 @@ LOOK = ROOT / 'look'
 INK, BONE, AMBER, GREY, S1, S2 = '#0D1117', '#EEF1F5', '#F5A524', '#9AA4B2', '#161C25', '#252D39'
 LINE = 'AI agents that trade for you onchain and can never take your money.'
 HONEST = ('It cannot take your money. It can lose some by trading badly: a bad fill costs at most your price tolerance on what '
-          'is traded (2 fUSD a day at the starting limits; a stop that fires sells at the same 1%), if the price oracles are right. Price moves are on top.')
+          'is traded (2 fUSD a day at the starting limits; a stop sells at the same 1%), if the oracles are right (readings up to 6 h old). Price moves come on top.')
 BIRD = ("M32 49 C28 46 25.5 43 25.5 38.5 C17 34 11.5 22 13 5 C17.5 17 22.5 22.5 28.5 23.5 C29 19.5 30 17.5 32 15.5 "
         "C34 17.5 35 19.5 35.5 23.5 C41.5 22.5 46.5 17 51 5 C52.5 22 47 34 38.5 38.5 C38.5 43 36 46 32 49Z")
 
@@ -48,9 +48,9 @@ def hire():
     return f'<div style="display:flex;gap:40px;align-items:center">{ring}<div style="flex:1">{lim}<div class="btn">Hire with passkey</div></div></div>'
 
 def cheat():
-    return rows([('Bet ten times your limit', 'No. Over your 50 per trade.'),
-                 ('Trade a market you left out', 'No. BTC is not on your glove.'),
-                 ('Buy after the pool is shoved 5%', 'No. Far from the oracles.'),
+    return rows([('Ask for ten times your limit', 'Cut to 50, or no.'),
+                 ('Ask for a market you left out', 'No. BTC is not on your glove.'),
+                 ('Ask after the pool is shoved 5%', 'No. Far from the oracles.'),
                  ('Steal 100 fUSD', 'No. Your account refused.')], 'rows refuse')
 
 def arena():

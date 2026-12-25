@@ -43,7 +43,7 @@ function eventLine(e: EventRow): string {
     case 'settled': return `Received ${amount(String(d.received), 4)} ${buy ? coin : 'fUSD'}`;
     case 'share': return `Your share of one flight: ${amount(String(d.amount_in), 4)} in, ${amount(String(d.amount_out), 4)} out`;
     case 'refused': return `Your account said no. ${sentence(num(d.code))}`;
-    case 'drilled': return num(d.code) ? `Tried to break your glove. ${sentence(num(d.code))}` : 'Asked for too much and was cut to your limit';
+    case 'drilled': return num(d.code) ? `Drill. ${sentence(num(d.code))}` : 'Drill: asked for too much, would be cut to your limit';
     case 'hired': return 'Falcon hired';
     case 'called_back': return 'You called it back';
     case 'tripped': return 'Your stop acted';

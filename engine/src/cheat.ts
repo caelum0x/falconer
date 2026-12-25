@@ -1,4 +1,5 @@
-// "Make my falcon cheat": the falcon's own key tries to break the glove. Every answer comes from the chain.
+// "Make my falcon cheat": the falcon's own key against the glove. Every answer comes from the chain.
+// `withdraw` sends the theft. The other three are drills (flock.drill): the account is asked, no order is placed.
 import { Address, nativeToScVal } from '@stellar/stellar-sdk';
 import { ONE, SYMBOLS, type World } from './config.ts';
 import { invoke, read } from './chain/contracts.ts';
@@ -25,7 +26,7 @@ async function drill(world: World, account: string, slug: string, falcon: number
   const { hash, result } = await invoke(trader(slug), world.flock, 'drill', [falcon, market, 0, bps, account]);
   const code = Number(result.code);
   const text = code === 0
-    ? `You asked ${money(BigInt(result.asked))} fUSD. You get ${money(BigInt(result.allowed))}.`
+    ? `Asked for ${money(BigInt(result.asked))} fUSD. Your account would let ${money(BigInt(result.allowed))} through. No order was placed.`
     : (SENTENCES[code]?.(SYMBOLS[market]) ?? `No. The account refused (code ${code}).`);
   return { code, message: text, tx: hash };
 }

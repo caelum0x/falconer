@@ -6,14 +6,14 @@ import {fromSeason} from '../lib/season';
 import type {Decision, FalconSummary, Order, Replay} from '../api/types';
 import {ago} from '../lib/format';
 import {Link} from '../lib/router';
-import {orderText} from '../lib/falcon';
+import {notPlaced, orderText, unanswered} from '../lib/falcon';
 import {LazyChart} from './LazyChart';
 import {FALCON_PATH, RING_PATH} from './Mark';
 
 /** The newest order of each falcon that trades, then the newest wait, so one busy falcon does not fill the board. */
 function newestFirst(decisions: Decision[]): Decision[] {
   const latest = new Map<string, Decision>();
-  for (const d of decisions) latest.set(d.slug, d);
+  for (const d of decisions) if (!unanswered(d.sentence)) latest.set(d.slug, d);
   const trades = new Map<string, Decision>();
   for (const d of decisions) if (d.side !== 'hold' && d.tx) trades.set(d.slug, d);
   const byTime = (a: Decision, b: Decision) => b.ts - a.ts;
@@ -49,7 +49,7 @@ export function LiveBoard({falcons}: {falcons: FalconSummary[] | null}) {
           <li key={`${d.slug}-${d.ts}`}>
             <span className="tape-who">
               <Link href={`/falcon/${d.slug}`}><strong>{name(d.slug)}</strong></Link>
-              <span className={d.side === 'hold' ? 'order' : 'order on'}>{d.side === 'hold' ? 'Waits' : orderText(d).replace(' of its fUSD', '')}</span>
+              <span className={d.tx ? 'order on' : 'order'}>{d.side === 'hold' ? 'Waits' : d.tx ? orderText(d).replace(' of its fUSD', '') : notPlaced(d.note)}</span>
               {d.tx ? <Link className="proof" href={`/proof/${d.tx}`}>Proof</Link> : null}
               <span className="faint">{ago(d.ts)}{fromSeason(world, d.ts)}</span>
             </span>

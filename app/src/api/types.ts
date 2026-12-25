@@ -48,6 +48,8 @@ export interface FalconSummary {
   start?: string;
   spark: string[];
   lastSentence: string | null;
+  lastAt?: number | null;
+  lastNotPlaced?: string | null;
 }
 
 export interface Decision {

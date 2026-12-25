@@ -44,9 +44,14 @@ export const GROQ_KEY = readGroqKey();
 export const KEYLESS = GROQ_KEY === null;
 export const WATCH = args.includes('--watch');
 export const AI_MODEL = 'openai/gpt-oss-120b';
-export const AI_DAILY_CAP = Math.min(Number(process.env.FALCONER_AI_CAP ?? 160), 300);
+// The model service limits each model on its own: when the first one is out, the smaller one answers.
+export const AI_FALLBACK_MODEL = 'openai/gpt-oss-20b';
+// The season asks 144 times a day and visitors up to 30: the cap leaves room for both.
+export const AI_DAILY_CAP = Math.min(Number(process.env.FALCONER_AI_CAP ?? 200), 300);
 export const RULE_EVERY_S = Number(process.env.FALCONER_RULE_EVERY_S ?? 300);
 export const AI_EVERY_S = Number(process.env.FALCONER_AI_EVERY_S ?? 1200);
+/** Two AI falcons asking in the same minute share one limit of the model service: they take turns. */
+export const AI_APART_S = Math.min(240, Math.floor(AI_EVERY_S / 2));
 
 export type World = {
   network: string;

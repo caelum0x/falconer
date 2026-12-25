@@ -2,11 +2,11 @@
 import { KEYLESS, loadWorld, SYMBOLS, WATCH, BOOK_START, PRICE, type World } from './config.ts';
 import { all, meta, one } from './db.ts';
 import { FALCONS } from './falcons/index.ts';
+import { aiCallsToday, NO_ANSWER } from './falcons/llm.ts';
 import { getBook, returnBps, valueOf } from './book.ts';
 import { bookKey, ours } from './flight.ts';
 import { lastBacktest } from './backtest.ts';
 import { quoteOf } from './market/oracles.ts';
-import { aiCallsToday } from './falcons/llm.ts';
 import { read, stateName } from './chain/contracts.ts';
 import { now } from './util.ts';
 import { reserves } from './loops/maker.ts';
@@ -56,6 +56,9 @@ export function falconList() {
     const chain = JSON.parse(meta.get(`chain:${key}`) ?? 'null');
     const count = one<{ orders: number; refused: number; total: number }>(
       `SELECT count(tx) AS orders, sum(note LIKE 'refused by risk%') AS refused, count(*) AS total FROM decisions WHERE slug = ?`, f.slug)!;
+    // the last thing it really said: a call that got no answer is in its record, not on the front page
+    const said = one<{ ts: number; sentence: string; side: string; tx: string | null; note: string | null }>(
+      'SELECT ts, sentence, side, tx, note FROM decisions WHERE slug = ? AND sentence != ? ORDER BY ts DESC, id DESC LIMIT 1', f.slug, NO_ANSWER);
     const followers = world ? all<{ house: number }>('SELECT house FROM followers WHERE falcon = ?', id) : [];
     return {
       id, slug: f.slug, name: f.name, style: f.style, mind: f.mind, record: world ? 'flights' : 'paper',
@@ -65,7 +68,10 @@ export function falconList() {
         `SELECT count(*) AS n FROM events WHERE name = 'flew' AND contract = ? AND CAST(json_extract(data, '$.id') AS INTEGER) = ?`, world.flock, id)!.n : 0), refused: chain?.refused ?? 0, orders: count.orders, decisions: count.total,
       followers: followers.length, houseFollowers: followers.filter((x) => x.house).length, born: book.born, start: BOOK_START,
       spark: curve(key),
-      lastSentence: one<{ sentence: string }>('SELECT sentence FROM decisions WHERE slug = ? ORDER BY ts DESC, id DESC LIMIT 1', f.slug)?.sentence ?? null,
+      lastSentence: said?.sentence ?? null,
+      lastAt: said?.ts ?? null,
+      // an order it wanted that never reached the chain
+      lastNotPlaced: said && said.side !== 'hold' && !said.tx ? (said.note ?? '') : null,
     };
   });
 }

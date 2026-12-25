@@ -2,7 +2,7 @@
 // as a flight when the contracts are deployed, else as a signed testnet transaction carrying the hash.
 import { createHash } from 'node:crypto';
 import { Memo, Operation, TransactionBuilder, BASE_FEE } from '@stellar/stellar-sdk';
-import { KEYLESS, loadWorld, PASSPHRASE, SYMBOLS, WATCH } from './config.ts';
+import { AI_APART_S, KEYLESS, loadWorld, PASSPHRASE, SYMBOLS, WATCH } from './config.ts';
 import { one, run } from './db.ts';
 import { publish } from './bus.ts';
 import { FALCONS } from './falcons/index.ts';
@@ -78,7 +78,8 @@ async function decideNow(falcon: Mind) {
   const oracle = market === null ? null : quoteOf(market)?.price ?? null;
   const reason = reasonOf(slug, ts, market ?? -1, side, bps, decision.sentence);
   const recorded = decision.recorded ? `AI answer recorded ${decision.recorded}, replayed (keyless)` : null;
-  let note = [riskNote, recorded].filter(Boolean).join('; ') || null;
+  const smaller = decision.by ? `answered by ${decision.by.replace('openai/', '')}` : null;
+  let note = [riskNote, recorded, smaller, decision.failed].filter(Boolean).join('; ') || null;
   let tx: string | null = null;
   let bookPrice: bigint | null = null;
   let mode = 'none';
@@ -123,5 +124,9 @@ export async function seasonTurn(): Promise<void> {
   const due = FALCONS.map((f) => ({ f, late: now() - lastAt(f.slug) - f.everySeconds }))
     .filter((d) => d.late >= 0)
     .sort((a, b) => b.late - a.late);
-  for (const { f } of due) await decide(f);
+  for (const { f } of due) {
+    const aiAskedAt = Math.max(...FALCONS.filter((x) => x.mind === 'llm').map((x) => lastAt(x.slug)));
+    if (f.mind === 'llm' && now() - aiAskedAt < AI_APART_S) continue;
+    await decide(f);
+  }
 }

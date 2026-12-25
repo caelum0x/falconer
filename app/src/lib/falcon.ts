@@ -29,3 +29,12 @@ export function onRecord(ms: number | null) {
   if (hours < 48) return `${Math.floor(hours)} h`;
   return `${Math.floor(hours / 24)} days`;
 }
+
+/** Why a wanted order never reached the chain, in a few words. */
+export function notPlaced(note: string | null | undefined) {
+  const why = note?.split('; ')[0].match(/^refused by risk: (.+)$/)?.[1];
+  return why ? `Not placed, ${why}` : 'Not placed';
+}
+
+/** An AI falcon's call that got no answer: kept in its record, left off the first screen. */
+export const unanswered = (sentence: string) => sentence.startsWith('The model did not answer');

@@ -8,7 +8,8 @@
 
 It cannot take your money. It can lose some by trading badly: a bad fill costs at most your price tolerance
 on what is traded (at the starting limits, 1% of 200 fUSD a day, so 2 fUSD a day; a loss stop that fires
-sells your coins at the same 1%), if the price oracles are right. Price moves are on top.
+sells your coins at the same 1%), if the price oracles are right (some readings count up to 6 hours old).
+Price moves are on top.
 
 You get your own smart account on Stellar (passkey, no seed phrase, fees sponsored). You hire a "falcon",
 an AI or rule trader that works in public, and give it a "glove": which coins, how much per trade and per
@@ -32,7 +33,8 @@ and a half minutes; the first flights follow about three minutes later, after it
 follower accounts for each falcon.
 
 With `GROQ_API_KEY` in the environment, `./start.sh` lets the two AI falcons read today's market
-(`openai/gpt-oss-120b`, at most 160 calls a day by default). Without it they replay recorded answers, and
+(`openai/gpt-oss-120b`, or `openai/gpt-oss-20b` when the service refuses the first; at most 200 decisions a
+day by default). Without it they replay recorded answers, and
 every such decision says so.
 
 ## What you see
@@ -51,9 +53,10 @@ every such decision says so.
    in your browser) and hires an AI falcon with the starting limits, ETH left out. In our runs this took 13 to 35 seconds.
 2. **Steal 100 fUSD from me**: the falcon's own key signs a plain transfer and the transaction is sent. It
    fails on the ledger (error 3002, this signer may do nothing here); your balance is the same before and after.
-3. Try **ten times your limit**, a **pool price shoved 5%** and **a coin you left out**. Each answer links to its transaction.
+3. Try **ten times your limit**, a **pool price shoved 5%** and **a coin you left out**. These three are drills: your
+   account is asked on the ledger (`flock.drill`) and answers; no order is placed. Each answer links to its transaction.
 4. **One test flight**: your account pays, the pool swaps, the coins come back, one transaction. It is
-   ordered by you and says so. Then **call it back** and try again: "No. You called it back."
+   ordered by you and says so. Then **call it back** and press **Ask for ten times your limit**: "No. You called it back."
 5. Open any **Proof**: the transaction, each account's share, what each oracle said.
 
 To choose the limits yourself, or to use a passkey, press **Hire a falcon** instead.
@@ -135,7 +138,7 @@ is no admin and no upgrade in our three contracts. More: `docs/DESIGN.md`, `docs
 ## Unfinished
 
 - Not built: mainnet, real money, leverage, shorting, performance fees, a form to upload your own falcon,
-  a hosted address, a mobile app.
+  a mobile app.
 - `docker compose up --build` was run on linux/arm64 on 24 December (2 cores, limits of `compose.yaml`): built in 95 seconds,
   healthy, its own testnet world and first flights about eight minutes later. Not tried on x86.
 - `./verify.sh` has not been run in its Docker container as it is written now. Its build was run without

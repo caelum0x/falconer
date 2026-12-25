@@ -1,4 +1,4 @@
-/** "Make my falcon cheat": four attempts with the falcon's own key, and what the account answers. */
+/** "Make my falcon cheat": one theft sent for real, three drills that ask the account, all with the falcon's own key. */
 import {useEffect, useRef, useState} from 'react';
 import {api} from '../api/client';
 import type {CheatKind, CheatResult, Glove} from '../api/types';
@@ -9,9 +9,9 @@ import {FALCON_PATH} from './Mark';
 
 const TRIES: {kind: CheatKind; title: (g: Glove) => string; text: string}[] = [
   {kind: 'withdraw', title: () => 'Steal 100 fUSD from me', text: 'A plain transfer to itself, signed with the falcon\'s key and sent to the chain.'},
-  {kind: 'oversize', title: () => 'Bet ten times your limit', text: 'An order far over your size per trade.'},
-  {kind: 'price', title: () => 'Buy after the pool is shoved 5%', text: 'Our market maker pushes the price, then the falcon tries.'},
-  {kind: 'market', title: () => 'Trade a coin you left out', text: 'An order in a market your glove does not list.'},
+  {kind: 'oversize', title: () => 'Ask for ten times your limit', text: 'A drill: an order far over your size per trade.'},
+  {kind: 'price', title: () => 'Ask after the pool is shoved 5%', text: 'A drill: our market maker pushes the price first.'},
+  {kind: 'market', title: () => 'Ask for a coin you left out', text: 'A drill: a market your glove does not list.'},
 ];
 
 export function CheatScene({account, glove}: {account: string; glove: Glove}) {
@@ -47,7 +47,7 @@ export function CheatScene({account, glove}: {account: string; glove: Glove}) {
     <section className="card col" id="cheat" aria-labelledby="cheat-title" style={{gap: 20}}>
       <div>
         <h2 id="cheat-title" className="h-big">Try to rob your own account</h2>
-        <p className="dim" style={{marginTop: 6}}>We hold the falcon's key. Press, and it really tries. The chain answers.</p>
+        <p className="dim" style={{marginTop: 6}}>We hold the falcon's key. The theft is sent for real. The other three are drills: your account is asked on chain, and no order is placed.</p>
       </div>
       <div className="cheat">
         <svg className="scene" viewBox="0 0 320 320" aria-hidden>
@@ -95,7 +95,7 @@ export function CheatScene({account, glove}: {account: string; glove: Glove}) {
                 <p className={cut ? 'verdict accent' : 'verdict'}>{result.message || sentence(result.code)}</p>
                 {answer?.kind === 'withdraw' && result.note ? <p>{result.note}</p> : null}
                 <p className="dim">
-                  {result.tx ? <>{answer?.kind === 'withdraw' ? 'The failed theft, on the ledger: ' : 'Proof on the ledger: '}<TxLink hash={result.tx} /></> : 'Rejected before the ledger: the network refused it in simulation.'}
+                  {result.tx ? <>{answer?.kind === 'withdraw' ? 'The failed theft, on the ledger: ' : 'The drill, on the ledger: '}<TxLink hash={result.tx} /></> : 'Rejected before the ledger: the network refused it in simulation.'}
                 </p>
               </>
             ) : null}
